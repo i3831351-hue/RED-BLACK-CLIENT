@@ -1,0 +1,21 @@
+
+{
+  "schemaVersion": 1,
+  "id": "redblackclient",
+  "version": "${version}",
+  "name": "RED BLACK CLIENT",
+  "description": "Red and Black Minecraft Visual Client",
+  "authors": ["RED BLACK TEAM"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.redblack.client.RedBlackClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "1.16.5",
+    "java": ">=8",
+    "fabric-api": "*"
+  }
+}
