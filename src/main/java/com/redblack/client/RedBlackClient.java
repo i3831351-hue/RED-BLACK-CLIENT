@@ -28,7 +28,10 @@ public class RedBlackClient implements ClientModInitializer {
                 "category.redblackclient"
             )
         );
+        
+HudRenderCallback.EVENT.register(new HudRenderer());
 
+        
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.wasPressed()) {
                 if (client.currentScreen == null) {
