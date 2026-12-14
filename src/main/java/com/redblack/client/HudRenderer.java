@@ -15,35 +15,39 @@ public class HudRenderer implements HudRenderCallback {
 
         if (mc.player == null) return;
 
+        if (!RedBlackClient.hudEnabled) return;
+
         int x = 8;
         int y = 8;
 
-        // Background
         mc.textRenderer.drawWithShadow(
             matrices,
             new LiteralText("RED BLACK CLIENT"),
             x, y, 0xFFFF3333
         );
 
-        // FPS
-        mc.textRenderer.drawWithShadow(
-            matrices,
-            new LiteralText("FPS: " + MinecraftClient.getCurrentFps()),
-            x, y + 15, 0xFFFFFFFF
-        );
+        if (RedBlackClient.fpsEnabled) {
+            mc.textRenderer.drawWithShadow(
+                matrices,
+                new LiteralText("FPS: " +
+                    MinecraftClient.getCurrentFps()),
+                x, y + 15, 0xFFFFFFFF
+            );
+        }
 
-        // Coordinates
-        String coords = String.format(
-            "XYZ: %.1f / %.1f / %.1f",
-            mc.player.getX(),
-            mc.player.getY(),
-            mc.player.getZ()
-        );
+        if (RedBlackClient.coordsEnabled) {
+            String coords = String.format(
+                "XYZ: %.1f / %.1f / %.1f",
+                mc.player.getX(),
+                mc.player.getY(),
+                mc.player.getZ()
+            );
 
-        mc.textRenderer.drawWithShadow(
-            matrices,
-            new LiteralText(coords),
-            x, y + 30, 0xFFFF5555
-        );
+            mc.textRenderer.drawWithShadow(
+                matrices,
+                new LiteralText(coords),
+                x, y + 30, 0xFFFF5555
+            );
+        }
     }
 }
