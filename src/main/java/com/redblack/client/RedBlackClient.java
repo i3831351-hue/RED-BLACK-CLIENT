@@ -14,7 +14,10 @@ public class RedBlackClient implements ClientModInitializer {
 
     public static final String NAME = "RED BLACK CLIENT";
     public static final String VERSION = "1.0.0";
-
+    public static boolean hudEnabled = true;
+    public static boolean fpsEnabled = true;
+    public static boolean coordsEnabled = false;
+    
     private static KeyBinding openMenu;
 
     @Override
