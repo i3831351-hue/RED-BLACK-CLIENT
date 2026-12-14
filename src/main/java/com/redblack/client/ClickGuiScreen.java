@@ -4,13 +4,10 @@ package com.redblack.client;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.LiteralText;
-import net.minecraft.text.Text;
 
 public class ClickGuiScreen extends Screen {
 
-    private boolean hud = true;
-    private boolean coordinates = false;
-    private boolean fps = true;
+    private String category = "Visual";
 
     public ClickGuiScreen() {
         super(new LiteralText("RED BLACK CLIENT"));
@@ -22,54 +19,42 @@ public class ClickGuiScreen extends Screen {
 
         renderBackground(matrices);
 
-        int x = width / 2 - 115;
+        int x = width / 2 - 130;
         int y = height / 2 - 100;
 
-        // Main panel
-        fill(matrices, x, y, x + 230, y + 200, 0xFF101010);
+        // Main window
+        fill(matrices, x, y, x + 260, y + 210, 0xFF101010);
 
-        // Red header
-        fill(matrices, x, y, x + 230, y + 35, 0xFFB00000);
+        // Header
+        fill(matrices, x, y, x + 260, y + 32, 0xFFB00000);
 
-        drawCenteredText(
-            matrices,
-            textRenderer,
+        drawCenteredText(matrices, textRenderer,
             new LiteralText("RED BLACK CLIENT"),
-            width / 2,
-            y + 12,
-            0xFFFFFFFF
-        );
+            width / 2, y + 11, 0xFFFFFFFF);
 
-        drawTextWithShadow(
-            matrices, textRenderer,
-            new LiteralText("VISUAL SETTINGS"),
-            x + 15, y + 50, 0xFFFF3333
-        );
+        // Sidebar
+        fill(matrices, x, y + 32, x + 75, y + 210, 0xFF191919);
 
-        drawTextWithShadow(
-            matrices, textRenderer,
-            new LiteralText("HUD: " + (hud ? "ON" : "OFF")),
-            x + 15, y + 80, 0xFFFFFFFF
-        );
+        drawTextWithShadow(matrices, textRenderer,
+            new LiteralText("VISUAL"), x + 12, y + 55,
+            category.equals("Visual") ? 0xFFFF3333 : 0xFFFFFFFF);
 
-        drawTextWithShadow(
-            matrices, textRenderer,
-            new LiteralText("FPS: " + (fps ? "ON" : "OFF")),
-            x + 15, y + 105, 0xFFFFFFFF
-        );
+        drawTextWithShadow(matrices, textRenderer,
+            new LiteralText("HUD"), x + 12, y + 85,
+            category.equals("HUD") ? 0xFFFF3333 : 0xFFFFFFFF);
 
-        drawTextWithShadow(
-            matrices, textRenderer,
-            new LiteralText("Coordinates: " +
-                (coordinates ? "ON" : "OFF")),
-            x + 15, y + 130, 0xFFFFFFFF
-        );
+        drawTextWithShadow(matrices, textRenderer,
+            new LiteralText("CLIENT"), x + 12, y + 115,
+            category.equals("Client") ? 0xFFFF3333 : 0xFFFFFFFF);
 
-        drawCenteredText(
-            matrices, textRenderer,
-            new LiteralText("RED + BLACK"),
-            width / 2, y + 175, 0xFFFF3333
-        );
+        // Content
+        drawTextWithShadow(matrices, textRenderer,
+            new LiteralText(category.toUpperCase()),
+            x + 95, y + 55, 0xFFFF3333);
+
+        drawTextWithShadow(matrices, textRenderer,
+            new LiteralText("RED BLACK SETTINGS"),
+            x + 95, y + 85, 0xFFFFFFFF);
 
         super.render(matrices, mouseX, mouseY, delta);
     }
@@ -78,16 +63,16 @@ public class ClickGuiScreen extends Screen {
     public boolean mouseClicked(double mouseX, double mouseY,
                                 int button) {
 
+        int x = width / 2 - 130;
         int y = height / 2 - 100;
-        int x = width / 2 - 115;
 
-        if (mouseX >= x && mouseX <= x + 230) {
-            if (mouseY >= y + 70 && mouseY <= y + 95) {
-                hud = !hud;
-            } else if (mouseY >= y + 95 && mouseY <= y + 120) {
-                fps = !fps;
-            } else if (mouseY >= y + 120 && mouseY <= y + 145) {
-                coordinates = !coordinates;
+        if (mouseX >= x && mouseX <= x + 75) {
+            if (mouseY >= y + 45 && mouseY <= y + 75) {
+                category = "Visual";
+            } else if (mouseY >= y + 75 && mouseY <= y + 105) {
+                category = "HUD";
+            } else if (mouseY >= y + 105 && mouseY <= y + 135) {
+                category = "Client";
             }
         }
 
