@@ -7,11 +7,10 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.LiteralText;
 
 public class HudRenderer implements HudRenderCallback {
-    
+
     @Override
-public boolean isPauseScreen() {
-    return false;
-}
+    public void onHudRender(MatrixStack matrices, float tickDelta) {
+
         MinecraftClient mc = MinecraftClient.getInstance();
 
         if (mc.player == null) return;
